@@ -1,7 +1,8 @@
 {
     "workspaces": [
         "next",
-        "expo-app"
+        "expo-app",
+        "shared"
     ],
     "devDependencies": {
         "dotenv-cli": "8.0.0"
