@@ -1,6 +1,8 @@
-import { Text, View } from 'react-native';
+import { Text, View, Button } from 'react-native';
+import { authRequired, logoutUser } from '../helpers/authRequired';
+import type { User } from 'shared/user';
 
-export default function Index() {
+function Index({ user }: { user: User }) {
     return (
         <View
             style={{
@@ -9,7 +11,10 @@ export default function Index() {
                 alignItems: 'center',
             }}
         >
-            <Text>Edit app/index.tsx to edit this screen.</Text>
+            <Text>Hello {user.name}!</Text>
+            <Button title="Logout" onPress={logoutUser} />
         </View>
     );
 }
+
+export default authRequired(Index);
