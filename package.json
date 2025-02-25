@@ -5,10 +5,13 @@
         "shared"
     ],
     "devDependencies": {
-        "dotenv-cli": "8.0.0"
+        "dotenv-cli": "8.0.0",
+        "prettier": "3.5.2"
     },
     "scripts": {
         "dev:website": "dotenv -- npm run dev --workspace=next-app",
-        "dev:expo": "dotenv -- npm run start --workspace=expo-app"
+        "dev:expo": "dotenv -- npm run start --workspace=expo-app",
+        "format": "prettier --check .",
+        "format:fix": "prettier --write ."
     }
 }

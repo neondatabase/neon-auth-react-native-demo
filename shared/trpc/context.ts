@@ -5,7 +5,7 @@ import { getUserDetails } from '../actions';
 export type Context = {
     user: User | null;
     stackServerUser: CurrentServerUser | null;
-}
+};
 
 const stackServerApp = new StackServerApp({
     tokenStore: 'nextjs-cookie',

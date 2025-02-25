@@ -54,15 +54,11 @@ function Login() {
     // Return the webview to do the login in.
     return (
         <WebView
-            originWhitelist={["*"]}
+            originWhitelist={['*']}
             source={{ uri: `${process.env.NEXT_URL}/api/mobile-auth` }}
-            onShouldStartLoadWithRequest={
-                Platform.OS === "ios" ? handleLogin : undefined
-            }
-            onNavigationStateChange={
-                Platform.OS === "android" ? handleLogin : undefined
-            }
-            ref={Platform.OS === "android" ? wvRef : undefined}
+            onShouldStartLoadWithRequest={Platform.OS === 'ios' ? handleLogin : undefined}
+            onNavigationStateChange={Platform.OS === 'android' ? handleLogin : undefined}
+            ref={Platform.OS === 'android' ? wvRef : undefined}
         />
     );
 }
