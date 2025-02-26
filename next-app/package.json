@@ -1,4 +1,6 @@
 {
+    "name": "next-app",
+    "version": "1.0.0",
     "private": true,
     "scripts": {
         "dev": "next dev",
@@ -15,11 +17,7 @@
         "next": "15.1.6",
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
-        "shared": "*"
-    },
-    "resolutions": {
-        "react": "^19.0.0",
-        "react-dom": "^19.0.0"
+        "shared": "1.0.0"
     },
     "devDependencies": {
         "@eslint/eslintrc": "^3",
