@@ -1,6 +1,6 @@
 {
     "name": "expo-app",
-    "main": "index.js",
+    "main": "expo-router/entry",
     "version": "1.0.0",
     "scripts": {
         "start": "expo start",
@@ -37,7 +37,7 @@
         "react-native-screens": "~4.4.0",
         "react-native-web": "~0.19.13",
         "react-native-webview": "13.12.5",
-        "shared": "1.0.0"
+        "shared": "file:../shared"
     },
     "resolutions": {
         "react": "18.3.1",

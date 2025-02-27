@@ -1,11 +1,14 @@
 import { createContext } from 'shared/trpc/context';
 import { appRouter } from 'shared/trpc';
-import { createNextApiHandler } from '@trpc/server/adapters/next';
+import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
 
-const handler = createNextApiHandler({
-    router: appRouter,
-    createContext,
-});
+const handler = (req: Request) =>
+    fetchRequestHandler({
+        router: appRouter,
+        endpoint: "/api/trpc",
+        req,
+        createContext,
+    });
 
 export const GET = handler;
 export const POST = handler;

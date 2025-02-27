@@ -1,17 +1,15 @@
 {
     "private": true,
-    "workspaces": [
-        "next-app",
-        "expo-app",
-        "shared"
-    ],
     "devDependencies": {
         "dotenv-cli": "8.0.0",
         "prettier": "3.5.2"
     },
     "scripts": {
-        "dev:website": "dotenv -- yarn workspace next-app dev",
-        "dev:expo": "dotenv -- yarn workspace expo-app start",
+        "install-all": "cd next-app && npm ci && cd ../expo-app && npm ci && cd ../shared && npm ci && cd .. && npm ci",
+        "dev:next": "dotenv -- npm run dev:next:envless --",
+        "dev:next:envless": "cd next-app && npm run dev",
+        "dev:expo": "dotenv -- npm run dev:expo:envless --",
+        "dev:expo:envless": "cd expo-app && npm start",
         "format": "prettier --check .",
         "format:fix": "prettier --write ."
     }
