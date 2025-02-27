@@ -11,7 +11,9 @@ function Index({ user }: { user: User }) {
                 alignItems: 'center',
             }}
         >
-            <Text>Hello {user.name}!</Text>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', marginBottom: 10 }}>
+                Hello {user.name ? user.name : user.email}!
+            </Text>
             <Button title="Logout" onPress={logoutUser} />
         </View>
     );

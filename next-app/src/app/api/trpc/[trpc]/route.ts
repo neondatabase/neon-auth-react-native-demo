@@ -5,7 +5,7 @@ import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
 const handler = (req: Request) =>
     fetchRequestHandler({
         router: appRouter,
-        endpoint: "/api/trpc",
+        endpoint: '/api/trpc',
         req,
         createContext,
     });

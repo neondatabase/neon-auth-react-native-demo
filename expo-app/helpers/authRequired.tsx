@@ -39,7 +39,10 @@ function Login() {
     // Handle when the login is happening.
     const handleLogin = (req: { url: string }) => {
         const url = new URL(req.url);
-        if (url.pathname === '/api/mobile-auth/loopback') {
+        if (
+            url.pathname === '/api/mobile-auth/loopback' ||
+            (url.hostname === new URL(process.env.EXPO_PUBLIC_NEXT_URL!).hostname && url.pathname === '/')
+        ) {
             // This is for us to handle.
             wvRef.current?.stopLoading();
             const stackAccessCookie = url.searchParams.get('stackAccessCookie')!;
@@ -55,7 +58,7 @@ function Login() {
     return (
         <WebView
             originWhitelist={['*']}
-            source={{ uri: `${process.env.NEXT_URL}/api/mobile-auth` }}
+            source={{ uri: `${process.env.EXPO_PUBLIC_NEXT_URL}/api/mobile-auth` }}
             onShouldStartLoadWithRequest={Platform.OS === 'ios' ? handleLogin : undefined}
             onNavigationStateChange={Platform.OS === 'android' ? handleLogin : undefined}
             ref={Platform.OS === 'android' ? wvRef : undefined}

@@ -3,7 +3,11 @@ import { router, procedure } from './server';
 export const appRouter = router({
     getUser: procedure.query(async ({ ctx }) => ctx.user),
     logout: procedure.mutation(async ({ ctx }) => {
-        await ctx.stackServerUser?.signOut();
+        try {
+            await ctx.stackServerUser?.signOut();
+        } catch {
+            // Don't do the redirect here.
+        }
     }),
 });
 
