@@ -5,7 +5,7 @@
     "type": "module",
     "dependencies": {
         "@neondatabase/serverless": "^0.10.4",
-        "@stackframe/stack": "^2.7.18",
+        "@stackframe/stack": "^2.8.70",
         "@trpc/server": "^10.45.2"
     }
 }
